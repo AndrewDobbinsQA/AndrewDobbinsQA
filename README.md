@@ -95,11 +95,14 @@ The project builds upon my commercial automation experience and demonstrates mod
 
 - Dedicated API test project supporting independent UI and API execution.
 - Reusable API client architecture and strongly typed response models.
-- Positive, negative and boundary testing across four product catalogue endpoints.
+- Positive, negative and boundary testing across product catalogue and authentication endpoints.
 - Product retrieval, filtering, sorting, search and pagination validation.
 - Runtime response structure and cross-endpoint data consistency validation.
-- Dynamic test data identification and product relationship validation.
-- Reusable HTTP response, pagination and product assertion helpers.
+- Authentication lifecycle testing covering login, account lockout, user profiles, token refresh and logout.
+- JWT structure validation, token rotation, invalidation and tampered token rejection testing.
+- Role-dependent response validation and sensitive attribute exposure checks.
+- Composable Playwright fixtures supporting isolated test data provisioning, authentication and automated cleanup.
+- Reusable HTTP response, pagination, product, authentication and user assertion helpers.
 
 **Continuous Integration & Infrastructure:**
 
@@ -124,24 +127,28 @@ The project builds upon my commercial automation experience and demonstrates mod
 | Test Coverage | Scenarios | Configured Executions |
 | --- | ---: | ---: |
 | UI Automation | 10 | 30 |
-| REST API Automation | 53 | 53 |
-| **Total** | **63** | **83** |
+| Product Catalogue API | 53 | 53 |
+| Authentication API | 31 | 31 |
+| **Total** | **94** | **114** |
 
-The complete CI regression suite executes across three browser engines and a dedicated API test project, with 81 conventional passes, two documented expected failures and zero unexpected failures in the latest validated feature regression.
+The complete CI regression suite executes across three browser engines and a dedicated API test project, with 109 conventional passes, five documented expected failures and zero unexpected failures, flaky tests or skipped tests in the latest reviewed feature regression.
 
 **Technical Milestones:**
 
 - Designed and implemented a self-contained Docker-based test environment within GitHub Actions, removing dependency on a publicly hosted application and resolving Cloudflare-related authentication restrictions in CI.
-- Established a reusable REST API testing architecture alongside the existing cross-browser UI framework, implementing 53 automated API scenarios across nine focused specification files.
+- Established a reusable REST API testing architecture alongside the existing cross-browser UI framework, implementing 53 automated product catalogue API scenarios across nine focused specification files.
+- Extended REST API coverage with 31 authentication scenarios across five focused specification files, validating account security, role-dependent responses and token lifecycle behaviour.
+- Designed composable Playwright fixtures supporting parallel test execution through isolated customer provisioning, reusable authentication setup and administrator-authorised cleanup.
 - Introduced automated defect traceability, preserving visibility of known application defects without masking unexpected test failures.
 
 **Planned Development:**
 
-- Authentication and payment API test coverage.
+- Payment API test coverage.
 - Combined UI and API test scenarios.
+- Remote cross-browser execution using BrowserStack.
+- Test management integration and automated result submission.
 - Database validation using MariaDB.
 - Shopping cart and end-to-end checkout coverage.
-- Reusable fixtures and test data management.
 - Accessibility and performance testing exploration.
 - Continued framework refinement, reporting and failure diagnostics.
 
@@ -152,6 +159,8 @@ The complete CI regression suite executes across three browser engines and a ded
 - Test automation framework architecture and design
 - Page object models and reusable test components
 - REST API automation and reusable API clients
+- Composable test fixtures and automated test data management
+- Authentication, authorisation and token lifecycle testing
 - Configuration-driven, multi-environment testing
 - Cross-browser and real-device automation
 - Condition-based waits and reliable assertions
