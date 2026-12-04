@@ -8,7 +8,7 @@ My automation experience spans over five years of developing, maintaining and ow
 
 I specialise in reusable, configuration-driven test automation, cross-browser and cross-device testing, root-cause analysis and reliable behavioural assertions. My experience also includes automation code reviews, peer mentoring and risk-based quality assurance.
 
-I'm currently developing an independent Playwright and TypeScript automation framework, demonstrating modern UI and REST API testing capabilities, reusable framework architecture and continuous integration.
+I'm currently developing an independent Playwright and TypeScript automation framework, demonstrating standalone UI, REST API and combined UI/API testing capabilities, reusable framework architecture, automated test data management and continuous integration.
 
 I'm passionate about building reliable, maintainable and scalable test automation solutions that development teams can trust.
 
@@ -79,9 +79,9 @@ I'm passionate about building reliable, maintainable and scalable test automatio
 
 [![Playwright Tests](https://github.com/AndrewDobbinsQA/playwright-automation/actions/workflows/playwright.yml/badge.svg?branch=main)](https://github.com/AndrewDobbinsQA/playwright-automation/actions/workflows/playwright.yml)
 
-An independently developed UI and REST API test automation framework using Playwright and TypeScript, targeting the Practice Software Testing Toolshop application.
+An independently developed test automation framework using Playwright and TypeScript, targeting the Practice Software Testing Toolshop application through standalone UI, REST API and combined UI/API testing.
 
-The project builds upon my commercial automation experience and demonstrates modern framework design, comprehensive test coverage, reproducible test environments and continuous integration.
+The project builds upon my commercial automation experience and demonstrates modern framework design, progressively expanding test coverage, reproducible test environments and continuous integration.
 
 **UI Test Automation:**
 
@@ -93,8 +93,9 @@ The project builds upon my commercial automation experience and demonstrates mod
 
 **REST API Test Automation:**
 
-- Dedicated API test project supporting independent UI and API execution.
+- Dedicated browser-independent API test project.
 - Reusable API client architecture and strongly typed response models.
+- Shared, test-scoped API request contexts with independently configured API endpoints.
 - Positive, negative and boundary testing across product catalogue and authentication endpoints.
 - Product retrieval, filtering, sorting, search and pagination validation.
 - Runtime response structure and cross-endpoint data consistency validation.
@@ -104,20 +105,36 @@ The project builds upon my commercial automation experience and demonstrates mod
 - Composable Playwright fixtures supporting isolated test data provisioning, authentication and automated cleanup.
 - Reusable HTTP response, pagination, product, authentication and user assertion helpers.
 
+**Combined UI & API Test Automation:**
+
+- Dedicated combined test projects across Chromium, Firefox and WebKit.
+- API-driven customer provisioning to establish isolated browser test prerequisites.
+- UI authentication and customer profile validation against API registration data.
+- Product detail validation against dynamically retrieved REST API responses.
+- Independent API verification of persisted customer profile changes made through the UI.
+- Validation of unchanged customer attributes to detect unintended data modifications.
+- Condition-based synchronisation using API-derived baseline values to establish form readiness.
+- Automated temporary customer cleanup through reusable fixture teardown.
+- Reuse of existing page objects, API clients, typed response models and assertion helpers.
+- Independent execution of standalone UI, REST API and combined test suites.
+
 **Continuous Integration & Infrastructure:**
 
-- Automated UI and API test execution using GitHub Actions.
+- Automated standalone UI, REST API and combined test execution using GitHub Actions.
 - Reproducible Docker Compose-based test environment.
 - Automated database migrations and seeding.
 - Application readiness checks and diagnostic logging.
 - Environment-based configuration and secure credential management.
 - Strict TypeScript validation.
 - Playwright HTML reporting and trace collection.
+- Reusable VS Code development tasks for TypeScript validation and report viewing.
 
 **Exploratory Testing & Defect Management:**
 
 - Exploratory API testing using Swagger and direct HTTP requests.
 - Investigation of application behaviour and API contract discrepancies.
+- Cross-layer validation to identify unintended application state changes.
+- Trace-driven failure investigation using DOM snapshots, network activity and application source code.
 - Structured defect reporting, severity classification and issue tracking.
 - Conditional expected failure handling with direct defect traceability in automated test reports.
 - Issue-driven development with defined acceptance criteria and pull request validation.
@@ -129,9 +146,10 @@ The project builds upon my commercial automation experience and demonstrates mod
 | UI Automation | 10 | 30 |
 | Product Catalogue API | 53 | 53 |
 | Authentication API | 31 | 31 |
-| **Total** | **94** | **114** |
+| Combined UI/API | 4 | 12 |
+| **Total** | **98** | **126** |
 
-The complete CI regression suite executes across three browser engines and a dedicated API test project, with 109 conventional passes, five documented expected failures and zero unexpected failures, flaky tests or skipped tests in the latest reviewed feature regression.
+The complete CI regression suite executes across three browser engines, six browser projects and a dedicated API test project, with 118 conventional passes, eight documented expected failures and zero unexpected failures, flaky tests or skipped tests in the latest reviewed feature regression.
 
 **Technical Milestones:**
 
@@ -139,16 +157,19 @@ The complete CI regression suite executes across three browser engines and a ded
 - Established a reusable REST API testing architecture alongside the existing cross-browser UI framework, implementing 53 automated product catalogue API scenarios across nine focused specification files.
 - Extended REST API coverage with 31 authentication scenarios across five focused specification files, validating account security, role-dependent responses and token lifecycle behaviour.
 - Designed composable Playwright fixtures supporting parallel test execution through isolated customer provisioning, reusable authentication setup and administrator-authorised cleanup.
-- Introduced automated defect traceability, preserving visibility of known application defects without masking unexpected test failures.
+- Extended the framework with a shared API fixture layer and four combined UI/API scenarios, integrating API-driven test preparation, browser interactions, independent application state verification and automated cleanup.
+- Identified and documented a customer profile data loss defect through combined UI/API testing, where updating a profile through the UI removed an existing house number.
+- Investigated an intermittent profile form synchronisation issue using Playwright traces, network payloads and Angular source code, implementing condition-based assertions instead of fixed delays. The revised scenario passed ten consecutive Chromium executions before successful cross-browser regression validation.
+- Introduced conditional expected failure handling and automated defect traceability, preserving visibility of known application defects whilst retaining assertions for intended behaviour.
 
 **Planned Development:**
 
 - Payment API test coverage.
-- Combined UI and API test scenarios.
 - Remote cross-browser execution using BrowserStack.
 - Test management integration and automated result submission.
 - Database validation using MariaDB.
 - Shopping cart and end-to-end checkout coverage.
+- Time-based One-Time Password (TOTP) authentication coverage.
 - Accessibility and performance testing exploration.
 - Continued framework refinement, reporting and failure diagnostics.
 
@@ -159,11 +180,13 @@ The complete CI regression suite executes across three browser engines and a ded
 - Test automation framework architecture and design
 - Page object models and reusable test components
 - REST API automation and reusable API clients
+- Combined UI/API automation and cross-layer validation
 - Composable test fixtures and automated test data management
+- Independent verification of persisted application state
 - Authentication, authorisation and token lifecycle testing
 - Configuration-driven, multi-environment testing
 - Cross-browser and real-device automation
-- Condition-based waits and reliable assertions
+- Condition-based synchronisation and reliable assertions
 - Positive, negative and boundary testing
 - API response validation and cross-endpoint data consistency
 - Exploratory testing and defect traceability
