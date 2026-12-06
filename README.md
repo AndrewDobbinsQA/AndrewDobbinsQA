@@ -8,7 +8,7 @@ My automation experience spans over five years of developing, maintaining and ow
 
 I specialise in reusable, configuration-driven test automation, cross-browser and cross-device testing, root-cause analysis and reliable behavioural assertions. My experience also includes automation code reviews, peer mentoring and risk-based quality assurance.
 
-I'm currently developing an independent Playwright and TypeScript automation framework, demonstrating standalone UI, REST API and combined UI/API testing capabilities, reusable framework architecture, automated test data management and continuous integration.
+I'm currently developing an independent Playwright and TypeScript automation framework, demonstrating standalone UI, REST API and combined UI/API testing capabilities, reusable framework architecture, automated test data management, continuous integration and cloud-based browser execution using BrowserStack.
 
 I'm passionate about building reliable, maintainable and scalable test automation solutions that development teams can trust.
 
@@ -81,7 +81,7 @@ I'm passionate about building reliable, maintainable and scalable test automatio
 
 An independently developed test automation framework using Playwright and TypeScript, targeting the Practice Software Testing Toolshop application through standalone UI, REST API and combined UI/API testing.
 
-The project builds upon my commercial automation experience and demonstrates modern framework design, progressively expanding test coverage, reproducible test environments and continuous integration.
+The project builds upon my commercial automation experience and demonstrates modern framework design, progressively expanding test coverage, reproducible test environments, continuous integration and cloud-based browser execution.
 
 **UI Test Automation:**
 
@@ -118,6 +118,16 @@ The project builds upon my commercial automation experience and demonstrates mod
 - Reuse of existing page objects, API clients, typed response models and assertion helpers.
 - Independent execution of standalone UI, REST API and combined test suites.
 
+**BrowserStack Cloud Execution:**
+
+- BrowserStack Automate and Local integration against the Docker-based Toolshop environment.
+- Successful execution of selected standalone UI and combined UI/API scenarios across Chrome, Edge and Firefox on Windows 11.
+- Remote browser interactions combined with runner-side API provisioning, independent state verification and automated cleanup.
+- Dedicated cloud execution configuration reusing existing test specifications, page objects and fixtures.
+- Manually triggered GitHub Actions workflow with configurable browser and scenario selection, secure credentials and environment teardown.
+- BrowserStack session diagnostics and Playwright HTML reporting, with CI artifact publication restricted to the homepage scenario to avoid exposing temporary customer credentials.
+- Documented remote HTTP QUERY and WebKit rendering limitations, with supporting evidence submitted to BrowserStack for investigation.
+
 **Continuous Integration & Infrastructure:**
 
 - Automated standalone UI, REST API and combined test execution using GitHub Actions.
@@ -139,7 +149,7 @@ The project builds upon my commercial automation experience and demonstrates mod
 - Conditional expected failure handling with direct defect traceability in automated test reports.
 - Issue-driven development with defined acceptance criteria and pull request validation.
 
-**Current Test Coverage:**
+**Current Test Coverage (Standard Regression):**
 
 | Test Coverage | Scenarios | Configured Executions |
 | --- | ---: | ---: |
@@ -149,7 +159,7 @@ The project builds upon my commercial automation experience and demonstrates mod
 | Combined UI/API | 4 | 12 |
 | **Total** | **98** | **126** |
 
-The complete CI regression suite executes across three browser engines, six browser projects and a dedicated API test project, with 118 conventional passes, eight documented expected failures and zero unexpected failures, flaky tests or skipped tests in the latest reviewed feature regression.
+The complete CI regression suite executes across three browser engines, six browser projects and a dedicated API test project, with 118 conventional passes, eight documented expected failures and zero unexpected failures, flaky tests or skipped tests in the latest reviewed feature regression. Selected BrowserStack executions are additional to these configured regression totals.
 
 **Technical Milestones:**
 
@@ -162,10 +172,12 @@ The complete CI regression suite executes across three browser engines, six brow
 - Investigated an intermittent profile form synchronisation issue using Playwright traces, network payloads and Angular source code, implementing condition-based assertions instead of fixed delays. The revised scenario passed ten consecutive Chromium executions before successful cross-browser regression validation.
 - Introduced conditional expected failure handling and automated defect traceability, preserving visibility of known application defects whilst retaining assertions for intended behaviour.
 
+- Integrated BrowserStack Automate and Local with the existing framework, validating selected scenarios across three remote browsers on Windows 11 and successfully executing a dedicated cloud workflow through GitHub Actions, including manual dispatch from the main branch.
+- Investigated cloud execution compatibility and networking issues through comparative local and remote testing, dependency remediation and evidence-based failure analysis.
+
 **Planned Development:**
 
 - Payment API test coverage.
-- Remote cross-browser execution using BrowserStack.
 - Test management integration and automated result submission.
 - Database validation using MariaDB.
 - Shopping cart and end-to-end checkout coverage.
@@ -186,6 +198,7 @@ The complete CI regression suite executes across three browser engines, six brow
 - Authentication, authorisation and token lifecycle testing
 - Configuration-driven, multi-environment testing
 - Cross-browser and real-device automation
+- Cloud-based browser execution and secure local tunnelling
 - Condition-based synchronisation and reliable assertions
 - Positive, negative and boundary testing
 - API response validation and cross-endpoint data consistency
