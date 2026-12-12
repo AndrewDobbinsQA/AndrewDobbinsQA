@@ -83,10 +83,15 @@ I'm passionate about building reliable, maintainable and scalable test automatio
 ### [Playwright Automation Framework](https://github.com/AndrewDobbinsQA/playwright-automation)
 
 [![Playwright Tests](https://github.com/AndrewDobbinsQA/playwright-automation/actions/workflows/playwright.yml/badge.svg?branch=main)](https://github.com/AndrewDobbinsQA/playwright-automation/actions/workflows/playwright.yml)
+[![Technical Report](https://img.shields.io/badge/Technical_Report-View_PDF-00858A?style=flat&logo=adobeacrobatreader&logoColor=white)](https://github.com/AndrewDobbinsQA/playwright-automation/blob/main/docs/technical-report.pdf)
 
 An independently developed test automation framework using Playwright and TypeScript, targeting the Practice Software Testing Toolshop application through standalone UI, REST API and database testing, alongside combined UI/API testing.
 
 The project builds upon my commercial automation experience and demonstrates modern framework design, progressively expanding test coverage, reproducible test environments, continuous integration and cloud-based browser execution.
+
+**Technical Engineering Report:**
+
+The [Technical Engineering Report (PDF)](https://github.com/AndrewDobbinsQA/playwright-automation/blob/main/docs/technical-report.pdf) provides a visual overview of the framework architecture, engineering decisions, BrowserStack cloud integration, database validation, technical investigations and continuous integration strategy.
 
 **UI Test Automation:**
 
