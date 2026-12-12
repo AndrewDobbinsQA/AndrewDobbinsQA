@@ -1,3 +1,4 @@
+
 # Hi, I'm Andrew Dobbins
 
 **Senior Test Engineer | Test Automation & Software Quality | ISTQB Certified**
@@ -8,7 +9,7 @@ My automation experience spans over five years of developing, maintaining and ow
 
 I specialise in reusable, configuration-driven test automation, cross-browser and cross-device testing, root-cause analysis and reliable behavioural assertions. My experience also includes automation code reviews, peer mentoring and risk-based quality assurance.
 
-I'm currently developing an independent Playwright and TypeScript automation framework, demonstrating standalone UI, REST API and combined UI/API testing capabilities, reusable framework architecture, automated test data management, continuous integration and cloud-based browser execution using BrowserStack.
+I'm currently developing an independent Playwright and TypeScript automation framework, demonstrating standalone UI, REST API and database testing, combined UI/API testing, reusable framework architecture, automated test data management, continuous integration and cloud-based browser execution using BrowserStack.
 
 I'm passionate about building reliable, maintainable and scalable test automation solutions that development teams can trust.
 
@@ -44,6 +45,12 @@ I'm passionate about building reliable, maintainable and scalable test automatio
 ![Swagger](https://img.shields.io/badge/Swagger-85EA2D?style=flat&logo=swagger&logoColor=black)
 ![Postman](https://img.shields.io/badge/Postman-FF6C37?style=flat&logo=postman&logoColor=white)
 
+### Database Testing
+
+![SQL](assets/badges/sql.svg)
+![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=flat&logo=mysql&logoColor=white)
+![MariaDB](https://img.shields.io/badge/MariaDB-003545?style=flat&logo=mariadb&logoColor=white)
+
 ### Cross-Browser & Cross-Device Testing
 
 ![BrowserStack](assets/badges/browserstack.svg)
@@ -69,8 +76,6 @@ I'm passionate about building reliable, maintainable and scalable test automatio
 ![VS Code](assets/badges/vscode.svg)
 ![Linux](https://img.shields.io/badge/Linux-FCC624?style=flat&logo=linux&logoColor=black)
 ![SSH](assets/badges/ssh.svg)
-![SQL](assets/badges/sql.svg)
-![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=flat&logo=mysql&logoColor=white)
 ![Claude](https://img.shields.io/badge/Claude-D97757?style=flat&logo=claude&logoColor=white)
 
 ## Featured Project
@@ -79,7 +84,7 @@ I'm passionate about building reliable, maintainable and scalable test automatio
 
 [![Playwright Tests](https://github.com/AndrewDobbinsQA/playwright-automation/actions/workflows/playwright.yml/badge.svg?branch=main)](https://github.com/AndrewDobbinsQA/playwright-automation/actions/workflows/playwright.yml)
 
-An independently developed test automation framework using Playwright and TypeScript, targeting the Practice Software Testing Toolshop application through standalone UI, REST API and combined UI/API testing.
+An independently developed test automation framework using Playwright and TypeScript, targeting the Practice Software Testing Toolshop application through standalone UI, REST API and database testing, alongside combined UI/API testing.
 
 The project builds upon my commercial automation experience and demonstrates modern framework design, progressively expanding test coverage, reproducible test environments, continuous integration and cloud-based browser execution.
 
@@ -116,7 +121,19 @@ The project builds upon my commercial automation experience and demonstrates mod
 - Condition-based synchronisation using API-derived baseline values to establish form readiness.
 - Automated temporary customer cleanup through reusable fixture teardown.
 - Reuse of existing page objects, API clients, typed response models and assertion helpers.
-- Independent execution of standalone UI, REST API and combined test suites.
+
+**Database Test Automation:**
+
+- Dedicated browser-independent database testing project using the official MariaDB Node.js connector.
+- Reusable, strongly typed database client with connection pooling and parameterised query support.
+- Worker-scoped Playwright database fixture with automatic resource cleanup.
+- Environment-driven database connection configuration with isolated fixture initialisation.
+- Relational schema exploration, foreign key analysis and application-level validation rule investigation.
+- Read-only SQL-based product catalogue integrity validation covering catalogue population, product names, description lengths, boolean flags and image assignments.
+- TypeScript interfaces representing database query results.
+- Diagnostic assertions identifying records that violate catalogue integrity expectations.
+- Independent database test execution without requiring browser or API request fixtures.
+- Successful local and containerised CI execution without introducing unexpected failures across existing testing layers.
 
 **BrowserStack Cloud Execution:**
 
@@ -130,13 +147,16 @@ The project builds upon my commercial automation experience and demonstrates mod
 
 **Continuous Integration & Infrastructure:**
 
-- Automated standalone UI, REST API and combined test execution using GitHub Actions.
+- Automated standalone UI, REST API, database and combined UI/API test execution using GitHub Actions.
 - Reproducible Docker Compose-based test environment.
 - Automated database migrations and seeding.
+- Automated database connection configuration using the provisioned MariaDB container.
+- Authenticated database connectivity verification before test execution.
 - Application readiness checks and diagnostic logging.
 - Environment-based configuration and secure credential management.
 - Strict TypeScript validation.
 - Playwright HTML reporting and trace collection.
+- Independent execution of standalone UI, REST API, database and combined UI/API test suites.
 - Reusable VS Code development tasks for TypeScript validation and report viewing.
 
 **Exploratory Testing & Defect Management:**
@@ -144,6 +164,7 @@ The project builds upon my commercial automation experience and demonstrates mod
 - Exploratory API testing using Swagger and direct HTTP requests.
 - Investigation of application behaviour and API contract discrepancies.
 - Cross-layer validation to identify unintended application state changes.
+- Database schema and application source code investigation to inform integrity test design.
 - Trace-driven failure investigation using DOM snapshots, network activity and application source code.
 - Structured defect reporting, severity classification and issue tracking.
 - Conditional expected failure handling with direct defect traceability in automated test reports.
@@ -157,9 +178,18 @@ The project builds upon my commercial automation experience and demonstrates mod
 | Product Catalogue API | 53 | 53 |
 | Authentication API | 31 | 31 |
 | Combined UI/API | 4 | 12 |
-| **Total** | **98** | **126** |
+| Database Validation | 5 | 5 |
+| **Total** | **103** | **131** |
 
-The complete CI regression suite executes across three browser engines, six browser projects and a dedicated API test project, with 118 conventional passes, eight documented expected failures and zero unexpected failures, flaky tests or skipped tests in the latest reviewed feature regression. Selected BrowserStack executions are additional to these configured regression totals.
+The complete CI regression suite executes across eight Playwright projects, comprising six browser projects, a dedicated API project and a dedicated database project.
+
+The latest reviewed feature regression completed with 123 conventional passes, eight documented expected failures and zero unexpected failures, flaky tests or skipped tests.
+
+All 131 configured test executions completed in 1.1 minutes using a single CI worker, with all five database integrity tests passing successfully.
+
+Selected BrowserStack executions are additional to these configured regression totals.
+
+[View latest reviewed CI regression](https://github.com/AndrewDobbinsQA/playwright-automation/actions/runs/48898242437).
 
 **Technical Milestones:**
 
@@ -171,18 +201,23 @@ The complete CI regression suite executes across three browser engines, six brow
 - Identified and documented a customer profile data loss defect through combined UI/API testing, where updating a profile through the UI removed an existing house number.
 - Investigated an intermittent profile form synchronisation issue using Playwright traces, network payloads and Angular source code, implementing condition-based assertions instead of fixed delays. The revised scenario passed ten consecutive Chromium executions before successful cross-browser regression validation.
 - Introduced conditional expected failure handling and automated defect traceability, preserving visibility of known application defects whilst retaining assertions for intended behaviour.
-
 - Integrated BrowserStack Automate and Local with the existing framework, validating selected scenarios across three remote browsers on Windows 11 and successfully executing a dedicated cloud workflow through GitHub Actions, including manual dispatch from the main branch.
 - Investigated cloud execution compatibility and networking issues through comparative local and remote testing, dependency remediation and evidence-based failure analysis.
+- Designed and implemented a reusable MariaDB testing architecture, incorporating connection pooling, typed query results, parameterised query support and worker-scoped fixture lifecycle management.
+- Established five standalone database integrity scenarios informed by relational schema exploration and application-level validation rules, deliberately avoiding unnecessary duplication of database-enforced constraints.
+- Integrated authenticated database connectivity verification and standalone database testing into GitHub Actions, successfully expanding the standard regression suite to 131 configured test executions across eight Playwright projects without introducing unexpected failures.
 
 **Planned Development:**
 
-- Payment API test coverage.
+- Combined UI/API/database test automation and cross-layer persistence validation.
+- API performance testing using Grafana k6.
+- Performance baselines, workload modelling and automated performance quality gates within GitHub Actions.
+- Automated performance metrics, dynamic README badges and public reporting dashboards using GitHub Pages.
+- Performance observability using Grafana and Prometheus.
+- Load, stress, spike and soak testing.
+- Accessibility testing.
+- Further functional coverage, including payment APIs, shopping cart, checkout and Time-based One-Time Password (TOTP) authentication.
 - Test management integration and automated result submission.
-- Database validation using MariaDB.
-- Shopping cart and end-to-end checkout coverage.
-- Time-based One-Time Password (TOTP) authentication coverage.
-- Accessibility and performance testing exploration.
 - Continued framework refinement, reporting and failure diagnostics.
 
 **Status:** In active development
@@ -193,6 +228,9 @@ The complete CI regression suite executes across three browser engines, six brow
 - Page object models and reusable test components
 - REST API automation and reusable API clients
 - Combined UI/API automation and cross-layer validation
+- SQL-based database integrity validation
+- Relational database schema analysis
+- Reusable database clients and connection lifecycle management
 - Composable test fixtures and automated test data management
 - Independent verification of persisted application state
 - Authentication, authorisation and token lifecycle testing
