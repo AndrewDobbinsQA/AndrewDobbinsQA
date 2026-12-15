@@ -9,7 +9,7 @@ My automation experience spans over five years of developing, maintaining and ow
 
 I specialise in reusable, configuration-driven test automation, cross-browser and cross-device testing, root-cause analysis and reliable behavioural assertions. My experience also includes automation code reviews, peer mentoring and risk-based quality assurance.
 
-I'm currently developing an independent Playwright and TypeScript automation framework, demonstrating standalone UI, REST API and database testing, combined UI/API testing, reusable framework architecture, automated test data management, continuous integration and cloud-based browser execution using BrowserStack.
+I'm currently developing an independent Playwright and TypeScript automation framework, demonstrating standalone UI, REST API and database testing, combined UI/API/database testing, reusable framework architecture, automated test data management, continuous integration and cloud-based browser execution using BrowserStack.
 
 I'm passionate about building reliable, maintainable and scalable test automation solutions that development teams can trust.
 
@@ -83,15 +83,17 @@ I'm passionate about building reliable, maintainable and scalable test automatio
 ### [Playwright Automation Framework](https://github.com/AndrewDobbinsQA/playwright-automation)
 
 [![Playwright Tests](https://github.com/AndrewDobbinsQA/playwright-automation/actions/workflows/playwright.yml/badge.svg?branch=main)](https://github.com/AndrewDobbinsQA/playwright-automation/actions/workflows/playwright.yml)
-[![Technical Report](https://img.shields.io/badge/Technical_Report-View_PDF-00858A?style=flat&logo=adobeacrobatreader&logoColor=white)](https://github.com/AndrewDobbinsQA/playwright-automation/blob/main/docs/technical-report.pdf)
+[![BrowserStack Tests](https://github.com/AndrewDobbinsQA/playwright-automation/actions/workflows/browserstack.yml/badge.svg?branch=main)](https://github.com/AndrewDobbinsQA/playwright-automation/actions/workflows/browserstack.yml)
 
-An independently developed test automation framework using Playwright and TypeScript, targeting the Practice Software Testing Toolshop application through standalone UI, REST API and database testing, alongside combined UI/API testing.
+[![View technical report – Test automation & quality engineering](https://raw.githubusercontent.com/AndrewDobbinsQA/playwright-automation/main/docs/assets/technical-report-banner.png)](https://github.com/AndrewDobbinsQA/playwright-automation/blob/main/docs/technical-report.pdf)
+
+An independently developed test automation framework using Playwright and TypeScript, targeting the Practice Software Testing Toolshop application through standalone UI, REST API and database testing, alongside combined UI/API/database testing.
 
 The project builds upon my commercial automation experience and demonstrates modern framework design, progressively expanding test coverage, reproducible test environments, continuous integration and cloud-based browser execution.
 
 **Technical Engineering Report:**
 
-The [Technical Engineering Report (PDF)](https://github.com/AndrewDobbinsQA/playwright-automation/blob/main/docs/technical-report.pdf) provides a visual overview of the framework architecture, engineering decisions, BrowserStack cloud integration, database validation, technical investigations and continuous integration strategy.
+The [Technical Engineering Report (PDF)](https://github.com/AndrewDobbinsQA/playwright-automation/blob/main/docs/technical-report.pdf) provides a visual overview of the framework architecture, engineering decisions, BrowserStack cloud integration, standalone database validation, combined UI/API/database testing, expected-failure safeguards, independent framework regression coverage and continuous integration strategy. It also presents controlled negative-path validation evidence and documented implementation limitations.
 
 **UI Test Automation:**
 
@@ -115,17 +117,18 @@ The [Technical Engineering Report (PDF)](https://github.com/AndrewDobbinsQA/play
 - Composable Playwright fixtures supporting isolated test data provisioning, authentication and automated cleanup.
 - Reusable HTTP response, pagination, product, authentication and user assertion helpers.
 
-**Combined UI & API Test Automation:**
+**Combined UI, API & Database Test Automation:**
 
 - Dedicated combined test projects across Chromium, Firefox and WebKit.
 - API-driven customer provisioning to establish isolated browser test prerequisites.
 - UI authentication and customer profile validation against API registration data.
-- Product detail validation against dynamically retrieved REST API responses.
-- Independent API verification of persisted customer profile changes made through the UI.
-- Validation of unchanged customer attributes to detect unintended data modifications.
+- Product detail validation against dynamically retrieved REST API responses and relational SQL results, including computed attributes and product specifications.
+- Independent API and database verification of persisted customer profile changes made through the UI.
+- Cross-layer validation of unchanged customer attributes, confirming unintended house number loss in both API responses and persisted database records.
 - Condition-based synchronisation using API-derived baseline values to establish form readiness.
 - Automated temporary customer cleanup through reusable fixture teardown.
 - Reuse of existing page objects, API clients, typed response models and assertion helpers.
+- Composition of authentication and worker-scoped database fixtures using Playwright `mergeTests`. Three of the four combined scenarios incorporate direct database validation.
 
 **Database Test Automation:**
 
@@ -144,15 +147,16 @@ The [Technical Engineering Report (PDF)](https://github.com/AndrewDobbinsQA/play
 
 - BrowserStack Automate and Local integration against the Docker-based Toolshop environment.
 - Successful execution of selected standalone UI and combined UI/API scenarios across Chrome, Edge and Firefox on Windows 11.
-- Remote browser interactions combined with runner-side API provisioning, independent state verification and automated cleanup.
+- Remote browser interactions combined with runner-side API provisioning, independent state verification and automated cleanup. Database-enabled profile scenarios have been validated on remote Chrome in CI.
 - Dedicated cloud execution configuration reusing existing test specifications, page objects and fixtures.
 - Manually triggered GitHub Actions workflow with configurable browser and scenario selection, secure credentials and environment teardown.
 - BrowserStack session diagnostics and Playwright HTML reporting, with CI artifact publication restricted to the homepage scenario to avoid exposing temporary customer credentials.
 - Documented remote HTTP QUERY and WebKit rendering limitations, with supporting evidence submitted to BrowserStack for investigation.
+- Controlled negative-path validation confirmed that an additional fixture teardown error fails the CI workflow through the BrowserStack SDK, despite the native Playwright expected-failure summary reporting a pass.
 
 **Continuous Integration & Infrastructure:**
 
-- Automated standalone UI, REST API, database and combined UI/API test execution using GitHub Actions.
+- Automated standalone UI, REST API, database and combined UI/API/database test execution using GitHub Actions.
 - Reproducible Docker Compose-based test environment.
 - Automated database migrations and seeding.
 - Automated database connection configuration using the provisioned MariaDB container.
@@ -160,9 +164,18 @@ The [Technical Engineering Report (PDF)](https://github.com/AndrewDobbinsQA/play
 - Application readiness checks and diagnostic logging.
 - Environment-based configuration and secure credential management.
 - Strict TypeScript validation.
+- Independent framework regression gate in both standard and BrowserStack CI workflows.
 - Playwright HTML reporting and trace collection.
-- Independent execution of standalone UI, REST API, database and combined UI/API test suites.
+- Independent execution of standalone UI, REST API, database and combined UI/API/database test suites.
 - Reusable VS Code development tasks for TypeScript validation and report viewing.
+
+**Expected-Failure Safeguards:**
+
+- Conditional known-defect annotations linked to the intended assertion error signature.
+- Custom reporter detects unrelated errors, additional teardown failures and unexpected passes, enforcing unsuccessful run outcomes for safeguard violations.
+- Ten independent process-level framework regression scenarios validate accepted and rejected outcomes, including retry behaviour.
+- Controlled local and BrowserStack negative-path experiments verify exit code propagation.
+- Documented reporting differences between Playwright, BrowserStack session status and CI outcomes, alongside implementation limitations.
 
 **Exploratory Testing & Defect Management:**
 
@@ -182,19 +195,19 @@ The [Technical Engineering Report (PDF)](https://github.com/AndrewDobbinsQA/play
 | UI Automation | 10 | 30 |
 | Product Catalogue API | 53 | 53 |
 | Authentication API | 31 | 31 |
-| Combined UI/API | 4 | 12 |
+| Combined UI/API/database (three database-enabled scenarios) | 4 | 12 |
 | Database Validation | 5 | 5 |
 | **Total** | **103** | **131** |
 
 The complete CI regression suite executes across eight Playwright projects, comprising six browser projects, a dedicated API project and a dedicated database project.
 
-The latest reviewed feature regression completed with 123 conventional passes, eight documented expected failures and zero unexpected failures, flaky tests or skipped tests.
+The latest reviewed safeguard-enabled feature regression completed with 123 conventional passes, eight documented expected failures and zero unexpected failures, flaky tests, skipped tests or safeguard violations.
 
 All 131 configured test executions completed in 1.1 minutes using a single CI worker, with all five database integrity tests passing successfully.
 
-Selected BrowserStack executions are additional to these configured regression totals.
+All ten independent framework regression scenarios also passed. These and selected BrowserStack executions are additional to the standard application regression totals.
 
-[View latest reviewed CI regression](https://github.com/AndrewDobbinsQA/playwright-automation/actions/runs/48898242437).
+[View latest reviewed CI regression](https://github.com/AndrewDobbinsQA/playwright-automation/actions/runs/49385797959).
 
 **Technical Milestones:**
 
@@ -203,7 +216,7 @@ Selected BrowserStack executions are additional to these configured regression t
 - Extended REST API coverage with 31 authentication scenarios across five focused specification files, validating account security, role-dependent responses and token lifecycle behaviour.
 - Designed composable Playwright fixtures supporting parallel test execution through isolated customer provisioning, reusable authentication setup and administrator-authorised cleanup.
 - Extended the framework with a shared API fixture layer and four combined UI/API scenarios, integrating API-driven test preparation, browser interactions, independent application state verification and automated cleanup.
-- Identified and documented a customer profile data loss defect through combined UI/API testing, where updating a profile through the UI removed an existing house number.
+- Identified and documented a customer profile data loss defect through combined UI/API/database testing, where updating a profile through the UI removed an existing house number.
 - Investigated an intermittent profile form synchronisation issue using Playwright traces, network payloads and Angular source code, implementing condition-based assertions instead of fixed delays. The revised scenario passed ten consecutive Chromium executions before successful cross-browser regression validation.
 - Introduced conditional expected failure handling and automated defect traceability, preserving visibility of known application defects whilst retaining assertions for intended behaviour.
 - Integrated BrowserStack Automate and Local with the existing framework, validating selected scenarios across three remote browsers on Windows 11 and successfully executing a dedicated cloud workflow through GitHub Actions, including manual dispatch from the main branch.
@@ -212,9 +225,13 @@ Selected BrowserStack executions are additional to these configured regression t
 - Established five standalone database integrity scenarios informed by relational schema exploration and application-level validation rules, deliberately avoiding unnecessary duplication of database-enforced constraints.
 - Integrated authenticated database connectivity verification and standalone database testing into GitHub Actions, successfully expanding the standard regression suite to 131 configured test executions across eight Playwright projects without introducing unexpected failures.
 
+- Extended three existing combined scenarios with independent MariaDB validation, confirming cross-layer consistency and persisted customer data loss associated with defect #24.
+- Introduced expected-failure assertion signatures, a safeguard reporter and ten independent framework regression scenarios, validated in standard CI and BrowserStack.
+- Demonstrated controlled failure propagation through the BrowserStack SDK when an unrelated teardown error accompanies a known defect ([CI evidence](https://github.com/AndrewDobbinsQA/playwright-automation/actions/runs/49395035550)).
+- Refreshed the technical engineering report and introduced a clickable portfolio banner.
+
 **Planned Development:**
 
-- Combined UI/API/database test automation and cross-layer persistence validation.
 - API performance testing using Grafana k6.
 - Performance baselines, workload modelling and automated performance quality gates within GitHub Actions.
 - Automated performance metrics, dynamic README badges and public reporting dashboards using GitHub Pages.
@@ -232,7 +249,7 @@ Selected BrowserStack executions are additional to these configured regression t
 - Test automation framework architecture and design
 - Page object models and reusable test components
 - REST API automation and reusable API clients
-- Combined UI/API automation and cross-layer validation
+- Combined UI/API/database automation and cross-layer validation
 - SQL-based database integrity validation
 - Relational database schema analysis
 - Reusable database clients and connection lifecycle management
@@ -245,6 +262,7 @@ Selected BrowserStack executions are additional to these configured regression t
 - Condition-based synchronisation and reliable assertions
 - Positive, negative and boundary testing
 - API response validation and cross-endpoint data consistency
+- Expected-failure safeguards and independent framework regression validation
 - Exploratory testing and defect traceability
 - Flaky test investigation and root-cause analysis
 - Media playback and resilience testing
