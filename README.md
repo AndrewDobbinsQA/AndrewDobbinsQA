@@ -9,7 +9,7 @@ My automation experience spans over five years of developing, maintaining and ow
 
 I specialise in reusable, configuration-driven test automation, cross-browser and cross-device testing, root-cause analysis and reliable behavioural assertions. My experience also includes automation code reviews, peer mentoring and risk-based quality assurance.
 
-I'm currently developing an independent Playwright and TypeScript automation framework, demonstrating standalone UI, REST API and database testing, combined UI/API/database testing, reusable framework architecture, automated test data management, continuous integration and cloud-based browser execution using BrowserStack.
+I'm currently developing an independent Playwright and TypeScript automation framework, demonstrating standalone UI, REST API and database testing, combined UI/API/database testing and API performance testing using Grafana k6. The project incorporates reusable framework architecture, automated test data management, dedicated continuous integration workflows and cloud-based browser execution using BrowserStack.
 
 I'm passionate about building reliable, maintainable and scalable test automation solutions that development teams can trust.
 
@@ -51,6 +51,10 @@ I'm passionate about building reliable, maintainable and scalable test automatio
 ![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=flat&logo=mysql&logoColor=white)
 ![MariaDB](https://img.shields.io/badge/MariaDB-003545?style=flat&logo=mariadb&logoColor=white)
 
+### Performance Testing
+
+![Grafana k6](https://img.shields.io/badge/Grafana%20k6-7D64FF?style=flat&logo=k6&logoColor=white)
+
 ### Cross-Browser & Cross-Device Testing
 
 ![BrowserStack](assets/badges/browserstack.svg)
@@ -84,16 +88,17 @@ I'm passionate about building reliable, maintainable and scalable test automatio
 
 [![Playwright Tests](https://github.com/AndrewDobbinsQA/playwright-automation/actions/workflows/playwright.yml/badge.svg?branch=main)](https://github.com/AndrewDobbinsQA/playwright-automation/actions/workflows/playwright.yml)
 [![BrowserStack Tests](https://github.com/AndrewDobbinsQA/playwright-automation/actions/workflows/browserstack.yml/badge.svg?branch=main)](https://github.com/AndrewDobbinsQA/playwright-automation/actions/workflows/browserstack.yml)
+[![API Performance Tests](https://github.com/AndrewDobbinsQA/playwright-automation/actions/workflows/performance.yml/badge.svg?branch=main)](https://github.com/AndrewDobbinsQA/playwright-automation/actions/workflows/performance.yml)
 
 [![View technical report – Test automation & quality engineering](https://raw.githubusercontent.com/AndrewDobbinsQA/playwright-automation/main/docs/assets/technical-report-banner.png)](https://github.com/AndrewDobbinsQA/playwright-automation/blob/main/docs/technical-report.pdf)
 
-An independently developed test automation framework using Playwright and TypeScript, targeting the Practice Software Testing Toolshop application through standalone UI, REST API and database testing, alongside combined UI/API/database testing.
+An independently developed test automation framework using Playwright and TypeScript, targeting the Practice Software Testing Toolshop application through standalone UI, REST API and database testing, alongside combined UI/API/database testing and an independent Grafana k6 API performance layer.
 
 The project builds upon my commercial automation experience and demonstrates modern framework design, progressively expanding test coverage, reproducible test environments, continuous integration and cloud-based browser execution.
 
 **Technical Engineering Report:**
 
-The [Technical Engineering Report (PDF)](https://github.com/AndrewDobbinsQA/playwright-automation/blob/main/docs/technical-report.pdf) provides a visual overview of the framework architecture, engineering decisions, BrowserStack cloud integration, standalone database validation, combined UI/API/database testing, expected-failure safeguards, independent framework regression coverage and continuous integration strategy. It also presents controlled negative-path validation evidence and documented implementation limitations.
+The [Technical Engineering Report (PDF)](https://github.com/AndrewDobbinsQA/playwright-automation/blob/main/docs/technical-report.pdf) provides a visual overview of the framework architecture, engineering decisions, BrowserStack cloud integration, standalone database validation, combined UI/API/database testing, expected-failure safeguards, independent framework regression coverage, API performance testing and continuous integration strategy. It also presents baseline investigations, controlled negative-path validation evidence and documented implementation limitations.
 
 **UI Test Automation:**
 
@@ -143,6 +148,14 @@ The [Technical Engineering Report (PDF)](https://github.com/AndrewDobbinsQA/play
 - Independent database test execution without requiring browser or API request fixtures.
 - Successful local and containerised CI execution without introducing unexpected failures across existing testing layers.
 
+**API Performance Testing:**
+
+- Independent Grafana k6 and TypeScript performance framework with reusable HTTP clients and response validation helpers.
+- Catalogue browsing and product details workloads using ten concurrent virtual users over 60 seconds, with a one-second think time.
+- Warm-up isolation, deterministic product selection and baseline-informed latency, correctness and minimum request volume thresholds.
+- Dedicated manual GitHub Actions workflow provisioning a reproducible API-only Docker environment, with granular metrics, execution logs and environment metadata.
+- Successful local and CI execution, including controlled threshold failure, subsequent workload execution, evidence retention, recovery and manual dispatch from the default branch.
+
 **BrowserStack Cloud Execution:**
 
 - BrowserStack Automate and Local integration against the Docker-based Toolshop environment.
@@ -165,6 +178,7 @@ The [Technical Engineering Report (PDF)](https://github.com/AndrewDobbinsQA/play
 - Environment-based configuration and secure credential management.
 - Strict TypeScript validation.
 - Independent framework regression gate in both standard and BrowserStack CI workflows.
+- Dedicated API performance workflow enforcing k6 thresholds independently of functional regression.
 - Playwright HTML reporting and trace collection.
 - Independent execution of standalone UI, REST API, database and combined UI/API/database test suites.
 - Reusable VS Code development tasks for TypeScript validation and report viewing.
@@ -209,6 +223,19 @@ All ten independent framework regression scenarios also passed. These and select
 
 [View latest reviewed CI regression](https://github.com/AndrewDobbinsQA/playwright-automation/actions/runs/49385797959).
 
+**Latest Reviewed API Performance Results:**
+
+Two independently executable workloads complement the functional automation framework and are excluded from the standard regression totals.
+
+| API workload | Measured requests | p95 | p99 |
+| --- | ---: | ---: | ---: |
+| Catalogue browsing | 600 | 19.51 ms | 33.15 ms |
+| Product details | 600 | 17.03 ms | 26.40 ms |
+
+The manual CI run from the default branch on 17 December 2026 completed 1,200 measured requests and 6,600 successful response checks, with zero HTTP failures and all ten thresholds satisfied. These figures describe the validated CI workload, not production capacity.
+
+[View latest reviewed CI performance run](https://github.com/AndrewDobbinsQA/playwright-automation/actions/runs/49938261907).
+
 **Technical Milestones:**
 
 - Designed and implemented a self-contained Docker-based test environment within GitHub Actions, removing dependency on a publicly hosted application and resolving Cloudflare-related authentication restrictions in CI.
@@ -229,14 +256,14 @@ All ten independent framework regression scenarios also passed. These and select
 - Introduced expected-failure assertion signatures, a safeguard reporter and ten independent framework regression scenarios, validated in standard CI and BrowserStack.
 - Demonstrated controlled failure propagation through the BrowserStack SDK when an unrelated teardown error accompanies a known defect ([CI evidence](https://github.com/AndrewDobbinsQA/playwright-automation/actions/runs/49395035550)).
 - Refreshed the technical engineering report and introduced a clickable portfolio banner.
+- Established an independent Grafana k6 performance testing layer with baseline-informed quality gates, validated locally and in dedicated CI through successful, controlled negative and recovery runs.
+- Verified manual performance workflow dispatch from the default branch and refreshed the technical report and portfolio presentation to incorporate performance testing.
 
 **Planned Development:**
 
-- API performance testing using Grafana k6.
-- Performance baselines, workload modelling and automated performance quality gates within GitHub Actions.
 - Automated performance metrics, dynamic README badges and public reporting dashboards using GitHub Pages.
 - Performance observability using Grafana and Prometheus.
-- Load, stress, spike and soak testing.
+- Extended API performance coverage and additional load models, including stress, spike and soak testing.
 - Accessibility testing.
 - Further functional coverage, including payment APIs, shopping cart, checkout and Time-based One-Time Password (TOTP) authentication.
 - Test management integration and automated result submission.
@@ -249,6 +276,7 @@ All ten independent framework regression scenarios also passed. These and select
 - Test automation framework architecture and design
 - Page object models and reusable test components
 - REST API automation and reusable API clients
+- API performance testing, workload design and baseline-informed quality gates
 - Combined UI/API/database automation and cross-layer validation
 - SQL-based database integrity validation
 - Relational database schema analysis
